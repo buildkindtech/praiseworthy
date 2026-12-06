@@ -34,7 +34,7 @@ const seoContent: Record<
     bullets: [
       "Free roof inspection for storm and hail damage",
       "Residential roofing contractor services in DFW",
-      "Roof damage documentation for insurance claims",
+      "Photo documentation of roof condition",
       "Leak risk checks after wind and hail events",
     ],
     guidesEyebrow: "Helpful Guides",
