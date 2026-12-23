@@ -42,7 +42,8 @@ function matchesAreaLink(area: string, city: string) {
 
 export default function CityPage({ page }: { page: CityPageType }) {
   const relatedCities = getRelatedCityPages(page);
-  const hasRequestForm = ["north-richland-hills", "fort-worth"].includes(page.slug);
+  const hasRequestForm =
+    page.showRequestForm || ["north-richland-hills", "fort-worth"].includes(page.slug);
   const pageUrl = getCityPageUrl(page.slug);
   const breadcrumbSchema = createBreadcrumbSchema([
     { name: "Home", item: `${SITE_URL}/` },
@@ -62,8 +63,8 @@ export default function CityPage({ page }: { page: CityPageType }) {
               name: page.title,
               description: page.metaDescription,
               inLanguage: "en-US",
-              datePublished: SITE_PUBLISHED_AT,
-              dateModified: SITE_UPDATED_AT,
+              datePublished: page.publishedAt ?? SITE_PUBLISHED_AT,
+              dateModified: page.publishedAt ?? SITE_UPDATED_AT,
               speakable: {
                 cssSelector: ["main h1", "main h2"],
               },
@@ -182,6 +183,38 @@ export default function CityPage({ page }: { page: CityPageType }) {
             {hasRequestForm ? <InspectionPreview locale="en" instanceId="city" /> : null}
           </div>
         </section>
+
+        {page.hailReport ? (
+          <section className="bg-brand-surface py-16 md:py-20">
+            <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+              <h2 className="mb-4 font-heading text-3xl font-bold text-brand-text md:text-4xl">
+                {page.hailReport.heading}
+              </h2>
+              <p className="mb-6 text-lg leading-8 text-brand-muted">{page.hailReport.intro}</p>
+              <div className="overflow-hidden rounded-[24px] border border-brand-navy/8 bg-white">
+                <table className="w-full text-left text-brand-text">
+                  <thead className="bg-brand-navy text-sm text-brand-surface">
+                    <tr>
+                      <th scope="col" className="px-4 py-3 sm:px-6">Location</th>
+                      <th scope="col" className="px-4 py-3 sm:px-6">Hail size</th>
+                      <th scope="col" className="px-4 py-3 sm:px-6">Time (CST)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {page.hailReport.rows.map((row) => (
+                      <tr key={`${row.place}-${row.time}`} className="border-t border-brand-navy/8">
+                        <td className="px-4 py-4 sm:px-6">{row.place}</td>
+                        <td className="px-4 py-4 font-semibold sm:px-6">{row.size}</td>
+                        <td className="whitespace-nowrap px-4 py-4 sm:px-6">{row.time}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-4 text-sm leading-6 text-brand-muted">{page.hailReport.note}</p>
+            </div>
+          </section>
+        ) : null}
 
         <section className="bg-white py-16 md:py-24">
           <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:px-8">

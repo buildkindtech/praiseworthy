@@ -44,6 +44,9 @@ export const SERVICE_AREAS = [
   "Colleyville",
   "Little Elm",
   "Richardson",
+  "Aubrey",
+  "Prosper",
+  "McKinney",
 ] as const;
 
 export const BUSINESS_DESCRIPTION =

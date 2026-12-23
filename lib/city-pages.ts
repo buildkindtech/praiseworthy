@@ -28,6 +28,16 @@ export type CityPage = {
   serviceBullets: string[];
   nearbyAreas: string[];
   faq: Array<{ question: string; answer: string }>;
+  /** Shows the inspection request form in the hero. */
+  showRequestForm?: boolean;
+  /** Set on pages added after SITE_PUBLISHED_AT. */
+  publishedAt?: string;
+  hailReport?: {
+    heading: string;
+    intro: string;
+    rows: Array<{ place: string; size: string; time: string }>;
+    note: string;
+  };
 };
 
 export const cityPages: CityPage[] = [
@@ -848,6 +858,189 @@ export const cityPages: CityPage[] = [
       },
     ],
   },
+  {
+    slug: "aubrey",
+    city: "Aubrey",
+    title: "Aubrey TX Roof Inspection After Hail",
+    metaTitle: "Aubrey TX Roof Inspection After Hail | Praise Worthy",
+    description:
+      "Praise Worthy provides free roof inspections with photos for homeowners in Aubrey, Krugerville, and Cross Roads, Texas.",
+    metaDescription:
+      "Hail was reported in Aubrey and Krugerville on December 22, 2026. Request a free roof inspection and see photos of what we find. Not every roof has damage.",
+    keywords: [
+      "Aubrey roof inspection",
+      "Aubrey TX roofer",
+      "hail damage roof inspection Aubrey",
+      "Aubrey hail December 22 2026",
+      "free roof inspection Aubrey",
+    ],
+    intro:
+      "Large hail was reported in Aubrey and Krugerville on the evening of December 22, 2026. If you want to know how your roof came through it, we can inspect it for free and show you photos.",
+    body: [
+      "The first signs are often at ground level. Look for dents in gutters and downspouts, torn window screens, marks on the AC unit, and shingle granules where the downspouts drain. Take photos of what you see, and please stay off the roof, especially while it is wet.",
+      "On the roof, we look for bruised or cracked shingles, areas that have lost granules, dented vents and flashing, and lifted edges. Hail can hit one slope hard and barely mark another, so we check each side instead of guessing from the driveway.",
+      "You see the photos and hear what they mean in plain language. If your roof looks fine, we tell you that. We serve Aubrey, Krugerville, Cross Roads, and nearby Denton County neighborhoods from our base in North Richland Hills.",
+    ],
+    serviceBullets: [
+      "Free roof inspections in Aubrey",
+      "Hail and wind roof checks",
+      "Photos of what we find",
+      "No obligation",
+    ],
+    nearbyAreas: ["Krugerville", "Cross Roads", "Little Elm", "Prosper"],
+    showRequestForm: true,
+    publishedAt: "2026-12-23T07:00:00-06:00",
+    hailReport: {
+      heading: "Hail reports in Aubrey on December 22, 2026",
+      intro: "The largest hail reported in Denton and Collin counties that evening was in Aubrey.",
+      rows: [
+        { place: "Aubrey", size: "2.75 in. (baseball size)", time: "8:36 PM" },
+        { place: "Aubrey, trained spotter photo", size: "2.5 in.", time: "8:35 PM" },
+        { place: "Krugerville", size: "2 in.", time: "8:40 PM" },
+        { place: "1 mile north of Aubrey", size: "1.75 in.", time: "8:33 PM" },
+      ],
+      note: "Source: preliminary local storm reports from the National Weather Service Fort Worth office. Reports can be revised, and hail size can change from one street to the next. A report near your home does not mean your roof has damage.",
+    },
+    faq: [
+      {
+        question: "How big was the hail in Aubrey on December 22, 2026?",
+        answer: "Preliminary National Weather Service reports list hail up to 2.75 inches in Aubrey and 2 inches in Krugerville. Size can vary a lot between streets.",
+      },
+      {
+        question: "Does large hail mean my Aubrey roof is damaged?",
+        answer: "Not always. Roof age, shingle type, slope, and wind direction all matter. An inspection with photos is the way to find out.",
+      },
+      {
+        question: "Do you also inspect roofs in Krugerville and Cross Roads?",
+        answer: "Yes. We inspect homes in Aubrey, Krugerville, Cross Roads, and nearby Denton County areas.",
+      },
+      {
+        question: "How soon can I schedule a roof inspection in Aubrey?",
+        answer: "Inspection availability depends on current weather and storm demand. Send a request or call to confirm an onsite visit. The online calendar schedules a phone call.",
+      },
+    ],
+  },
+  {
+    slug: "prosper",
+    city: "Prosper",
+    title: "Prosper TX Roof Inspection After Hail",
+    metaTitle: "Prosper TX Roof Inspection After Hail | Praise Worthy",
+    description:
+      "Praise Worthy provides free roof inspections with photos for homeowners in Prosper, Texas and along the US 380 corridor.",
+    metaDescription:
+      "Hail was reported near US 380 and Coit Road by Prosper on December 22, 2026. Request a free roof inspection and see photos of what we find on your roof.",
+    keywords: [
+      "Prosper roof inspection",
+      "Prosper TX roofer",
+      "hail damage roof inspection Prosper",
+      "Prosper hail December 22 2026",
+      "free roof inspection Prosper",
+    ],
+    intro:
+      "Hail up to 1.5 inches was reported southeast of Prosper, near US 380 and Coit Road, on December 22, 2026. A free inspection can show whether it left a mark on your roof.",
+    body: [
+      "The Prosper reports from that evening were clustered along US 380, southeast of town. Homes in other parts of Prosper may have seen smaller hail or none at all, which is why we look at the actual roof before saying anything about its condition.",
+      "Many Prosper homes have steep, multi-level rooflines that are hard to see from the street. We check each slope along with ridge caps, valleys, vents, skylights, and flashing, and photograph anything that needs a closer look.",
+      "If your roof is still under a builder or manufacturer warranty, dated inspection photos are useful to keep on file. We explain what we see, tell you if nothing needs attention, and leave the decision to you.",
+    ],
+    serviceBullets: [
+      "Free roof inspections in Prosper",
+      "Hail and wind roof checks",
+      "Photos of what we find",
+      "No obligation",
+    ],
+    nearbyAreas: ["McKinney", "Frisco", "Little Elm", "Celina"],
+    showRequestForm: true,
+    publishedAt: "2026-12-23T07:00:00-06:00",
+    hailReport: {
+      heading: "Hail reports near Prosper on December 22, 2026",
+      intro: "Reports came in from the US 380 corridor southeast of Prosper and from the Celina area to the north.",
+      rows: [
+        { place: "US 380 and Coit Road, 2 miles southeast of Prosper", size: "1.5 in. (ping pong ball size)", time: "9:05 PM" },
+        { place: "US 380 and Custer Road, 4 miles southeast of Prosper", size: "1 in. (quarter size)", time: "9:13 PM" },
+        { place: "3 miles south of Celina", size: "1 in. (quarter size)", time: "8:58 PM" },
+      ],
+      note: "Source: preliminary local storm reports from the National Weather Service Fort Worth office. Reports can be revised, and hail size can change from one street to the next. A report near your home does not mean your roof has damage.",
+    },
+    faq: [
+      {
+        question: "Where was hail reported near Prosper on December 22, 2026?",
+        answer: "Preliminary National Weather Service reports list 1.5 inch hail near US 380 and Coit Road and 1 inch hail near US 380 and Custer Road.",
+      },
+      {
+        question: "Should I have a newer Prosper roof checked after hail?",
+        answer: "It is worth a look if hail fell at your address. A newer roof may be fine, and an inspection gives you dated photos either way.",
+      },
+      {
+        question: "Can I tell from the ground if hail reached my roof?",
+        answer: "Dented gutters, marks on the AC unit, and torn screens are useful clues, but they do not settle it. Please stay off the roof and let us check it.",
+      },
+      {
+        question: "How soon can I schedule a roof inspection in Prosper?",
+        answer: "Inspection availability depends on current weather and storm demand. Send a request or call to confirm an onsite visit. The online calendar schedules a phone call.",
+      },
+    ],
+  },
+  {
+    slug: "mckinney",
+    city: "McKinney",
+    title: "McKinney TX Roof Inspection After Hail",
+    metaTitle: "McKinney TX Roof Inspection After Hail | Praise Worthy",
+    description:
+      "Praise Worthy provides free roof inspections with photos for homeowners in McKinney, Texas, including the US 380 and Custer Road area.",
+    metaDescription:
+      "Quarter-size hail was reported near US 380 and Custer Road in McKinney on December 22, 2026. Request a free roof inspection with photos of what we find.",
+    keywords: [
+      "McKinney roof inspection",
+      "McKinney TX roofer",
+      "hail damage roof inspection McKinney",
+      "McKinney hail December 22 2026",
+      "free roof inspection McKinney",
+    ],
+    intro:
+      "Quarter-size hail was reported near US 380 and Custer Road in McKinney on December 22, 2026. If your home is on that side of town, a free inspection can tell you where your roof stands.",
+    body: [
+      "The McKinney report from that evening came from the northwest side, where US 380 meets Custer Road. We have not seen a report for every McKinney neighborhood, so if you are farther east or south, start with what you saw at your own address.",
+      "One-inch hail does not affect every roof the same way. Older shingles that have already lost granules can show marks that a newer roof does not. We look at shingle condition, soft metal vents, pipe boots, flashing, and gutters to separate new marks from ordinary wear.",
+      "McKinney has a wide mix of homes, from older houses near downtown to newer neighborhoods in the northwest. We keep the inspection simple: photos, a plain explanation, and an honest answer if your roof only needs to be watched.",
+    ],
+    serviceBullets: [
+      "Free roof inspections in McKinney",
+      "Hail and wind roof checks",
+      "Photos of what we find",
+      "No obligation",
+    ],
+    nearbyAreas: ["Prosper", "Frisco", "Plano", "Celina"],
+    showRequestForm: true,
+    publishedAt: "2026-12-23T07:00:00-06:00",
+    hailReport: {
+      heading: "Hail reports near McKinney on December 22, 2026",
+      intro: "The closest reports were along US 380 on the northwest side of McKinney.",
+      rows: [
+        { place: "US 380 and Custer Road, McKinney", size: "1 in. (quarter size)", time: "9:13 PM" },
+        { place: "US 380 and Coit Road, toward Prosper", size: "1.5 in. (ping pong ball size)", time: "9:05 PM" },
+      ],
+      note: "Source: preliminary local storm reports from the National Weather Service Fort Worth office. Reports can be revised, and hail size can change from one street to the next. A report near your home does not mean your roof has damage.",
+    },
+    faq: [
+      {
+        question: "Did it hail in McKinney on December 22, 2026?",
+        answer: "A preliminary National Weather Service report lists 1 inch hail near US 380 and Custer Road at 9:13 PM. Other parts of McKinney may have had little or none.",
+      },
+      {
+        question: "Can one-inch hail damage a roof in McKinney?",
+        answer: "It can, depending on the age and type of shingle, but many roofs come through it without a problem. We show you photos so you can see for yourself.",
+      },
+      {
+        question: "What should I do before the inspection?",
+        answer: "Take photos of dents or debris from the ground, note any new ceiling stains, and stay off the roof. If water is coming in, call us.",
+      },
+      {
+        question: "How soon can I schedule a roof inspection in McKinney?",
+        answer: "Inspection availability depends on current weather and storm demand. Send a request or call to confirm an onsite visit. The online calendar schedules a phone call.",
+      },
+    ],
+  },
 ];
 
 export const cityPagesBySlug = Object.fromEntries(
@@ -913,8 +1106,8 @@ export function getCityPageMetadata(page: CityPage): Metadata {
     keywords: page.keywords,
     other: {
       "content-language": localeMeta.en.languageTag,
-      "article:published_time": SITE_PUBLISHED_AT,
-      "article:modified_time": SITE_UPDATED_AT,
+      "article:published_time": page.publishedAt ?? SITE_PUBLISHED_AT,
+      "article:modified_time": page.publishedAt ?? SITE_UPDATED_AT,
       "article:author": BUSINESS_AUTHOR_NAME,
     },
     alternates: {

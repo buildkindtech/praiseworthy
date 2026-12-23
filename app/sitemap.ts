@@ -86,6 +86,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absoluteUrl(`/${page.slug}/`),
       changeFrequency: "weekly" as const,
       priority: 0.8,
+      ...(page.publishedAt ? { lastModified: new Date(page.publishedAt) } : {}),
     })),
     ...guideSlugs.flatMap((slug) =>
       locales.map((locale) => ({
@@ -100,7 +101,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return pages.map((entry) => ({
-    ...entry,
     lastModified: new Date(SITE_UPDATED_AT),
+    ...entry,
   }));
 }

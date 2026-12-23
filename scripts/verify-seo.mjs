@@ -11,6 +11,7 @@ const LEGAL_PATHS = new Set(["/privacy-policy/", "/terms/"]);
 const LOCALES = ["en", "es", "zh", "ko"];
 const CITY_SLUGS = [
   "arlington",
+  "aubrey",
   "bedford",
   "carrollton",
   "colleyville",
@@ -21,8 +22,10 @@ const CITY_SLUGS = [
   "hurst",
   "keller",
   "little-elm",
+  "mckinney",
   "north-richland-hills",
   "plano",
+  "prosper",
   "richardson",
   "richland-hills",
   "southlake",

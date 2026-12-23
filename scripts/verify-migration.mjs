@@ -4,6 +4,8 @@ import path from "node:path";
 const LIVE_SITEMAP = "https://www.praiseworthyroofing.com/sitemap.xml";
 const ORIGIN = (process.env.SEO_VERIFY_ORIGIN ?? "http://127.0.0.1:3005").replace(/\/$/, "");
 const LEGAL_PATHS = new Set(["/privacy-policy/", "/terms/"]);
+// New city pages requested by Aaron on 2026-12-22, not on the live sitemap until deployed.
+const REVIEWED_NEW_PATHS = new Set(["/aubrey/", "/prosper/", "/mckinney/"]);
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -40,7 +42,9 @@ const builtPaths = sitemapPaths(builtXml);
 const liveIndexablePaths = new Set([...livePaths].filter((urlPath) => !LEGAL_PATHS.has(urlPath)));
 
 const missing = [...liveIndexablePaths].filter((urlPath) => !builtPaths.has(urlPath));
-const unexpected = [...builtPaths].filter((urlPath) => !liveIndexablePaths.has(urlPath));
+const unexpected = [...builtPaths].filter(
+  (urlPath) => !liveIndexablePaths.has(urlPath) && !REVIEWED_NEW_PATHS.has(urlPath),
+);
 
 assert(missing.length === 0, `Built site dropped live indexable paths: ${missing.join(", ")}`);
 assert(unexpected.length === 0, `Built sitemap added unreviewed paths: ${unexpected.join(", ")}`);
